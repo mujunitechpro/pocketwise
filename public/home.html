@@ -18,6 +18,8 @@
             <button id="logout" class="btn btn-light" type="button">Log out</button>
         </header>
 
+        <a id="admin-link" class="link" href="admin.html" hidden>Admin dashboard</a>
+
         <nav class="month-nav" aria-label="Choose month">
             <button id="prev-month" class="icon-btn" type="button" aria-label="Previous month">&lsaquo;</button>
             <strong id="month-label"></strong>
@@ -42,41 +44,38 @@
             </div>
         </section>
 
-            <section class="card">
-                <h2>Spending by category</h2>
-                <div class="chart-box">
-                    <canvas id="doughnut" role="img" aria-label="Doughnut chart of this month's spending by category"></canvas>
-                </div>
-                <p id="doughnut-empty" class="hint" hidden>No spending this month yet.</p>
-                <div id="categories"></div>
-            </section>
-            
-            <section class="card">
-                <h2>Last 6 months</h2>
-                <div class="chart-box">
-                    <canvas id="trend" role="img"
-                        aria-label="Bar chart comparing income and spending for the last six months"></canvas>
-                </div>
-            </section>
+        <section class="card">
+            <h2>Spending by category</h2>
+            <div class="chart-box">
+                <canvas id="doughnut" role="img"
+                    aria-label="Doughnut chart of this month's spending by category"></canvas>
+            </div>
+            <p id="doughnut-empty" class="hint" hidden>No spending this month yet.</p>
+            <div id="categories"></div>
+        </section>
 
-            <section class="card">
-                <div class="card-head">
-                    <h2>Budgets</h2>
-                    <a class="link" href="budgets.html">Manage</a>
-                </div>
-                <div id="budgets"></div>
-            </section>
+        <section class="card">
+            <h2>Last 6 months</h2>
+            <div class="chart-box">
+                <canvas id="trend" role="img"
+                    aria-label="Bar chart comparing income and spending for the last six months"></canvas>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-head">
+                <h2>Budgets</h2>
+                <a class="link" href="budgets.html">Manage</a>
+            </div>
+            <div id="budgets"></div>
+        </section>
 
         <section class="card">
             <h2>Recent transactions</h2>
             <ul id="transactions" class="tx-list"></ul>
         </section>
-            <section class="card">
-                <h2>Recent transactions</h2>
-                <ul id="transactions" class="tx-list"></ul>
-            </section>
-            
-            <a class="fab" href="add.html" aria-label="Add transaction">+</a>
+
+        <a class="fab" href="add.html" aria-label="Add transaction">+</a>
     </main>
 
     <script src="js/api.js"></script>

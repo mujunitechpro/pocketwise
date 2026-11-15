@@ -12,6 +12,7 @@ const transactionRoutes = require('./routes/transactions');
 const budgetRoutes = require('./routes/budgets');
 const summaryRoutes = require('./routes/summary');
 const currencyRoutes = require('./routes/currency');
+const adminRoutes = require('./routes/admin');
 
 const app = express();
 
@@ -60,6 +61,7 @@ app.use('/api/transactions', transactionRoutes);
 app.use('/api/budgets', budgetRoutes);
 app.use('/api/summary', summaryRoutes);
 app.use('/api/currency', currencyRoutes);
+app.use('/api/admin', adminRoutes);
 
 // Unknown API address
 app.use('/api', (req, res) => {

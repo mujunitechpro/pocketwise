@@ -273,3 +273,43 @@ Content-Type: application/json
 
 ### Unknown API address (expect 404)
 GET http://localhost:3000/api/nothing-here
+
+
+### Login as Sam, a normal user
+# @name loginSam
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "sam@example.com",
+  "password": "password123"
+}
+
+### Admin stats as admin (expect 200)
+GET http://localhost:3000/api/admin/stats
+Authorization: Bearer {{login.response.body.token}}
+
+### Users list as admin (expect 200)
+GET http://localhost:3000/api/admin/users?search=sam
+Authorization: Bearer {{login.response.body.token}}
+
+### Admin stats as a normal user (expect 403)
+GET http://localhost:3000/api/admin/stats
+Authorization: Bearer {{loginSam.response.body.token}}
+
+### Admin stats with no token (expect 401)
+GET http://localhost:3000/api/admin/stats
+
+### Suspend yourself (expect 400; change 1 to your own user id if different)
+PATCH http://localhost:3000/api/admin/users/1/status
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "status": "suspended" }
+
+### Bad status value (expect 400)
+PATCH http://localhost:3000/api/admin/users/2/status
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{ "status": "banned" }
