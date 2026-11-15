@@ -470,3 +470,10 @@ a.tx:focus-visible {
     padding: 0 16px;
     font-size: 14px;
 }
+
+/* ---------- Charts ---------- */
+.chart-box {
+    position: relative;
+    height: 260px;
+    margin-bottom: 16px;
+}
