@@ -231,3 +231,8 @@ Authorization: Bearer {{login.response.body.token}}
 ### Get a missing transaction (expect 404)
 GET http://localhost:3000/api/transactions/99999
 Authorization: Bearer {{login.response.body.token}}
+
+
+### Six month trend
+GET http://localhost:3000/api/summary/trend?month=2026-11
+Authorization: Bearer {{login.response.body.token}}

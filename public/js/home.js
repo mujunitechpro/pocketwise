@@ -139,6 +139,73 @@ function renderTransactions(list, currency) {
     );
 }
 
+// ---------- Charts ----------
+
+const COLORS = ['#0F766E', '#F59E0B', '#6366F1', '#EF4444', '#0EA5E9', '#84CC16', '#EC4899', '#8B5CF6', '#64748B', '#F97316', '#14B8A6'];
+let doughnutChart = null;
+let trendChart = null;
+
+function renderDoughnut(summary) {
+    if (typeof Chart === 'undefined') return;
+    const canvas = document.getElementById('doughnut');
+    const empty = document.getElementById('doughnut-empty');
+    const rows = summary.spending_by_category;
+
+    if (doughnutChart) { doughnutChart.destroy(); doughnutChart = null; }
+    canvas.parentElement.hidden = rows.length === 0;
+    empty.hidden = rows.length > 0;
+    if (rows.length === 0) return;
+
+    doughnutChart = new Chart(canvas, {
+        type: 'doughnut',
+        data: {
+            labels: rows.map((r) => r.category),
+            datasets: [{
+                data: rows.map((r) => r.total),
+                backgroundColor: rows.map((_, i) => COLORS[i % COLORS.length]),
+            }],
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } },
+        },
+    });
+}
+
+function shortMonth(month) {
+    const [y, m] = month.split('-').map(Number);
+    return new Date(y, m - 1, 1).toLocaleDateString(undefined, { month: 'short' });
+}
+
+function renderTrend(trend) {
+    if (typeof Chart === 'undefined') return;
+    if (trendChart) { trendChart.destroy(); trendChart = null; }
+
+    trendChart = new Chart(document.getElementById('trend'), {
+        type: 'bar',
+        data: {
+            labels: trend.months.map((x) => shortMonth(x.month)),
+            datasets: [
+                { label: 'Income', data: trend.months.map((x) => x.income), backgroundColor: '#0F766E' },
+                { label: 'Spending', data: trend.months.map((x) => x.expenses), backgroundColor: '#F59E0B' },
+            ],
+        },
+        options: {
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true } },
+            plugins: { legend: { position: 'bottom' } },
+        },
+    });
+}
+
+async function loadTrend() {
+    try {
+        renderTrend(await api(`/summary/trend?month=${month}`));
+    } catch (err) {
+        console.error(err.message);
+    }
+}
+
 // ---------- Loading data ----------
 
 let month = currentMonth();
@@ -155,11 +222,14 @@ async function load() {
         ]);
         renderTotals(summary);
         renderCategories(summary);
+        renderDoughnut(summary);
         renderBudgets(summary);
         renderTransactions(tx.transactions, summary.currency);
     } catch (err) {
         showMessage(err.message);
     }
+
+    loadTrend();
 }
 
 document.getElementById('prev-month').addEventListener('click', () => {

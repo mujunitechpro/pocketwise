@@ -115,4 +115,51 @@ router.get('/', async (req, res) => {
     }
 });
 
+// Income and spending for the 6 months ending at ?month=YYYY-MM
+router.get('/trend', async (req, res) => {
+    try {
+        const end = monthStart(req.query.month);
+        if (!end) return res.status(400).json({ error: 'Month must look like 2026-11' });
+
+        // First day of the month, 5 months before the end month
+        const [y, m] = end.slice(0, 7).split('-').map(Number);
+        const first = new Date(y, m - 1 - 5, 1);
+        const start = `${first.getFullYear()}-${String(first.getMonth() + 1).padStart(2, '0')}-01`;
+
+        const [rows] = await pool.query(
+            `SELECT DATE_FORMAT(t.transaction_date, '%Y-%m') AS month, c.type, SUM(t.amount) AS total
+       FROM transactions t
+       JOIN categories c ON c.id = t.category_id
+       WHERE t.user_id = ?
+         AND t.transaction_date >= ?
+         AND t.transaction_date < DATE_ADD(?, INTERVAL 1 MONTH)
+       GROUP BY DATE_FORMAT(t.transaction_date, '%Y-%m'), c.type`,
+            [req.userId, start, end]
+        );
+
+        // Build all 6 months, even empty ones, so the chart has no gaps
+        const months = [];
+        for (let i = 0; i < 6; i++) {
+            const d = new Date(first.getFullYear(), first.getMonth() + i, 1);
+            months.push({
+                month: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`,
+                income: 0,
+                expenses: 0,
+            });
+        }
+        for (const row of rows) {
+            const slot = months.find((x) => x.month === row.month);
+            if (!slot) continue;
+            if (row.type === 'income') slot.income = Number(row.total);
+            if (row.type === 'expense') slot.expenses = Number(row.total);
+        }
+
+        const [userRows] = await pool.query('SELECT currency FROM users WHERE id = ?', [req.userId]);
+        res.json({ currency: userRows[0].currency, months });
+    } catch (err) {
+        console.error('Trend error:', err.message);
+        res.status(500).json({ error: 'Something went wrong' });
+    }
+});
+
 module.exports = router;
