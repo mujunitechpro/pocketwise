@@ -30,7 +30,7 @@ const allowedOrigins = (process.env.CORS_ORIGIN || '')
 app.use(cors({ origin: allowedOrigins.length ? allowedOrigins : false }));
 
 app.use(express.json({ limit: '10kb' }));
-app.use(morgan('dev'));
+if (process.env.NODE_ENV !== 'test') app.use(morgan('dev'));
 app.use(express.static(path.join(__dirname, '../public')));
 app.use('/vendor/chart', express.static(path.join(__dirname, '../node_modules/chart.js/dist')));
 
