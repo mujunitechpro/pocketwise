@@ -22,7 +22,7 @@ function lastDays(today, n) {
 // Overall statistics. Counts only, never anyone's individual transactions.
 router.get('/stats', async (req, res) => {
     try {
-        const [[users], [[txCount]], [[todayRow]], [signupRows], [popular]] = await Promise.all([
+        const [[[users]], [[txCount]], [[todayRow]], [signupRows], [popular]] = await Promise.all([
             pool.query(
                 `SELECT COUNT(*) AS total,
                 SUM(status = 'active') AS active,
