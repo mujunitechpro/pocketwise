@@ -477,3 +477,10 @@ a.tx:focus-visible {
     height: 260px;
     margin-bottom: 16px;
 }
+
+/* ---------- Copyright ---------- */
+.copyright {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
