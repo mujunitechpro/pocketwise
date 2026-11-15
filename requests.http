@@ -132,3 +132,56 @@ GET http://localhost:3000/api/transactions
 ### Delete transaction 2
 DELETE http://localhost:3000/api/transactions/2
 Authorization: Bearer {{login.response.body.token}}
+
+
+### Set a Food budget of 100 for November
+PUT http://localhost:3000/api/budgets
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "category_id": 4,
+  "amount_limit": 100,
+  "month": "2026-11"
+}
+
+### Change the same budget to 150 (expect same id, new limit)
+PUT http://localhost:3000/api/budgets
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "category_id": 4,
+  "amount_limit": 150,
+  "month": "2026-11"
+}
+
+### Budget on an income category (expect 400)
+PUT http://localhost:3000/api/budgets
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "category_id": 1,
+  "amount_limit": 100,
+  "month": "2026-11"
+}
+
+### List November budgets
+GET http://localhost:3000/api/budgets?month=2026-11
+Authorization: Bearer {{login.response.body.token}}
+
+### Monthly summary for November
+GET http://localhost:3000/api/summary?month=2026-11
+Authorization: Bearer {{login.response.body.token}}
+
+### Summary with a bad month (expect 400)
+GET http://localhost:3000/api/summary?month=november
+Authorization: Bearer {{login.response.body.token}}
+
+### Summary with no token (expect 401)
+GET http://localhost:3000/api/summary
+
+### Delete budget 1
+DELETE http://localhost:3000/api/budgets/1
+Authorization: Bearer {{login.response.body.token}}
