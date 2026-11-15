@@ -50,7 +50,7 @@ router.put('/', async (req, res) => {
     if (!category_id) return res.status(400).json({ error: 'category_id is required' });
 
     const limit = Number(amount_limit);
-    if (!Number.isFinite(limit) || limit <= 0) {
+    if (!Number.isFinite(limit) || limit <= 0 || limit > 9999999999.99) {
       return res.status(400).json({ error: 'amount_limit must be a number greater than 0' });
     }
 

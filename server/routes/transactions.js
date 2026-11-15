@@ -16,20 +16,36 @@ async function categoryAllowed(categoryId, userId) {
 
 // Returns an error message, or null if the input is fine
 function validate(body) {
-    const { category_id, amount, transaction_date } = body;
+    const { category_id, amount, note, transaction_date } = body || {};
     if (!category_id || amount === undefined || !transaction_date) {
         return 'category_id, amount and transaction_date are required';
+    }
+    if (!Number.isInteger(Number(category_id))) {
+        return 'category_id must be a whole number';
     }
     const num = Number(amount);
     if (!Number.isFinite(num) || num <= 0) {
         return 'Amount must be a number greater than 0';
     }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(transaction_date) || isNaN(Date.parse(transaction_date))) {
+    if (num > 9999999999.99) {
+        return 'Amount is too large';
+    }
+    if (note !== undefined && note !== null && typeof note !== 'string') {
+        return 'Note must be text';
+    }
+    if (note && note.length > 255) {
+        return 'Note must be 255 characters or fewer';
+    }
+    if (
+        typeof transaction_date !== 'string' ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(transaction_date) ||
+        isNaN(Date.parse(transaction_date))
+    ) {
         return 'Date must look like 2026-11-15';
     }
     return null;
 }
-
+   
 const SELECT_TRANSACTION = `
   SELECT t.id, t.amount, t.note,
          DATE_FORMAT(t.transaction_date, '%Y-%m-%d') AS transaction_date,
