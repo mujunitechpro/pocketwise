@@ -430,3 +430,43 @@ a.tx:focus-visible {
 .btn-danger:hover {
     background: var(--error-bg);
 }
+
+/* ---------- Budgets screen ---------- */
+.card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.card-head h2 {
+    margin-bottom: 12px;
+}
+
+.link {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+    padding: 8px 0;
+}
+
+.link:hover {
+    text-decoration: underline;
+}
+
+.link:focus-visible {
+    outline: 3px solid #9ADBD3;
+    outline-offset: 2px;
+}
+
+.row-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.btn-small {
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 14px;
+}
