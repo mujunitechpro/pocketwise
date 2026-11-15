@@ -20,11 +20,16 @@ async function api(path, options = {}) {
     const token = getToken();
     if (token) headers.Authorization = `Bearer ${token}`;
 
-    const response = await fetch(API + path, {
-        method: options.method || 'GET',
-        headers,
-        body: options.body ? JSON.stringify(options.body) : undefined,
-    });
+    let response;
+    try {
+        response = await fetch(API + path, {
+            method: options.method || 'GET',
+            headers,
+            body: options.body ? JSON.stringify(options.body) : undefined,
+        });
+    } catch (err) {
+        throw new Error("You're offline. Check your connection and try again.");
+    }
 
     let data = {};
     try {
@@ -43,4 +48,13 @@ async function api(path, options = {}) {
         throw new Error(data.error || 'Something went wrong. Please try again.');
     }
     return data;
+}
+
+// Turn on offline support
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch((err) => {
+            console.error('Service worker failed:', err.message);
+        });
+    });
 }
