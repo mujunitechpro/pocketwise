@@ -74,3 +74,9 @@ registerForm.addEventListener('submit', async (event) => {
         button.disabled = false;
     }
 });
+
+
+// Sent here because the account was suspended
+if (new URLSearchParams(location.search).get('suspended')) {
+    showMessage('This account has been suspended.');
+}

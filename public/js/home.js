@@ -251,6 +251,7 @@ document.getElementById('logout').addEventListener('click', () => {
     try {
         const { user } = await api('/auth/me');
         setText('greeting', `Hello, ${user.name}`);
+        if (user.role === 'admin') document.getElementById('admin-link').hidden = false;
     } catch (err) {
         console.error(err.message);
     }

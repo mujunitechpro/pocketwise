@@ -50,6 +50,12 @@ async function api(path, options = {}) {
     return data;
 }
 
+// Account suspended while logged in: sign out and explain
+if (response.status === 403 && data.code === 'SUSPENDED') {
+    clearSession();
+    location.replace('index.html?suspended=1');
+}
+
 // Turn on offline support
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {

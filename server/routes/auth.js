@@ -85,7 +85,7 @@ router.post('/login', loginLimiter, async (req, res) => {
         }
 
         const [rows] = await pool.query(
-            'SELECT id, name, email, password_hash FROM users WHERE email = ?',
+            'SELECT id, name, email, password_hash, status FROM users WHERE email = ?',
             [email.trim().toLowerCase()]
         );
         const user = rows[0];
@@ -95,6 +95,13 @@ router.post('/login', loginLimiter, async (req, res) => {
         if (!user || !matches) {
             return res.status(401).json({ error: 'Invalid email or password' });
         }
+
+        // Only people with the right password learn the account is suspended
+        if (user.status === 'suspended') {
+            return res.status(403).json({ error: 'This account has been suspended', code: 'SUSPENDED' });
+        }
+
+        await pool.query('UPDATE users SET last_login_at = NOW() WHERE id = ?', [user.id]);
 
         const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: '7d' });
 
@@ -112,7 +119,7 @@ router.post('/login', loginLimiter, async (req, res) => {
 router.get('/me', requireAuth, async (req, res) => {
     try {
         const [rows] = await pool.query(
-            'SELECT id, name, email, currency FROM users WHERE id = ?',
+            'SELECT id, name, email, currency, role FROM users WHERE id = ?',
             [req.userId]
         );
         if (!rows[0]) return res.status(404).json({ error: 'User not found' });
