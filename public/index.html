@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0F766E">
+    <title>PocketWise</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <main class="auth">
+        <div class="brand">
+            <div class="logo" aria-hidden="true">P</div>
+            <h1>PocketWise</h1>
+            <p>Know where your money goes</p>
+        </div>
+
+        <div class="tabs">
+            <button id="tab-login" class="tab active" type="button">Log in</button>
+            <button id="tab-register" class="tab" type="button">Sign up</button>
+        </div>
+
+        <p id="message" class="message" role="alert" hidden></p>
+
+        <form id="login-form" novalidate>
+            <label>Email
+                <input id="login-email" type="email" autocomplete="email" required>
+            </label>
+            <label>Password
+                <input id="login-password" type="password" autocomplete="current-password" required>
+            </label>
+            <button class="btn" type="submit">Log in</button>
+        </form>
+
+        <form id="register-form" novalidate hidden>
+            <label>Name
+                <input id="register-name" type="text" autocomplete="name" required>
+            </label>
+            <label>Email
+                <input id="register-email" type="email" autocomplete="email" required>
+            </label>
+            <label>Password
+                <input id="register-password" type="password" autocomplete="new-password" required>
+                <span class="hint">At least 8 characters</span>
+            </label>
+            <button class="btn" type="submit">Create account</button>
+        </form>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>
