@@ -9,6 +9,7 @@ const categoryRoutes = require('./routes/categories');
 const transactionRoutes = require('./routes/transactions');
 const budgetRoutes = require('./routes/budgets');
 const summaryRoutes = require('./routes/summary');
+const currencyRoutes = require('./routes/currency');
 
 const app = express();
 
@@ -32,5 +33,6 @@ app.use('/api/categories', categoryRoutes);
 app.use('/api/transactions', transactionRoutes);
 app.use('/api/budgets', budgetRoutes);
 app.use('/api/summary', summaryRoutes);
+app.use('/api/currency', currencyRoutes);
 
 module.exports = app;
