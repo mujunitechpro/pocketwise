@@ -341,3 +341,59 @@ input:focus {
 .tx-amount.in {
     color: var(--ok-text);
 }
+
+/* ---------- Add transaction ---------- */
+select {
+    min-height: 48px;
+    padding: 0 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font: 16px inherit;
+    color: var(--ink);
+    background: #fff;
+}
+
+select:focus {
+    outline: 3px solid #9ADBD3;
+    border-color: var(--primary);
+}
+
+a.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    text-decoration: none;
+}
+
+.fab {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-size: 32px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(15, 42, 42, 0.3);
+}
+
+.fab:hover {
+    background: var(--primary-dark);
+}
+
+.fab:focus-visible {
+    outline: 3px solid #9ADBD3;
+    outline-offset: 2px;
+}
+
+/* Leave room so the + button never covers the last item */
+.home {
+    padding-bottom: 96px;
+}

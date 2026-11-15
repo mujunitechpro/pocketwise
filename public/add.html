@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0F766E">
+    <title>Add transaction - PocketWise</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <main class="home">
+        <header>
+            <h1>Add transaction</h1>
+            <a class="btn btn-light" href="home.html">Cancel</a>
+        </header>
+
+        <div class="tabs" role="group" aria-label="Type">
+            <button id="type-expense" class="tab active" type="button" aria-pressed="true">Expense</button>
+            <button id="type-income" class="tab" type="button" aria-pressed="false">Income</button>
+        </div>
+
+        <p id="message" class="message" role="alert" hidden></p>
+
+        <form id="add-form" novalidate>
+            <label>Amount
+                <input id="amount" type="number" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00" required>
+                <span id="currency-hint" class="hint"></span>
+            </label>
+
+            <label>Category
+                <select id="category" required></select>
+            </label>
+
+            <label>Date
+                <input id="date" type="date" required>
+            </label>
+
+            <label>Note (optional)
+                <input id="note" type="text" maxlength="255" placeholder="e.g. Lunch">
+            </label>
+
+            <button class="btn" type="submit">Save</button>
+        </form>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/add.js"></script>
+</body>
+
+</html>
