@@ -15,9 +15,45 @@
             <h1 id="greeting">Hello</h1>
             <button id="logout" class="btn btn-light" type="button">Log out</button>
         </header>
-        <div class="card">
-            <p>You are logged in. Your dashboard is coming in the next step.</p>
-        </div>
+
+        <nav class="month-nav" aria-label="Choose month">
+            <button id="prev-month" class="icon-btn" type="button" aria-label="Previous month">&lsaquo;</button>
+            <strong id="month-label"></strong>
+            <button id="next-month" class="icon-btn" type="button" aria-label="Next month">&rsaquo;</button>
+        </nav>
+
+        <p id="message" class="message" role="alert" hidden></p>
+
+        <section class="balance-card" aria-label="Balance">
+            <p>Balance</p>
+            <h2 id="balance">-</h2>
+        </section>
+
+        <section class="stats" aria-label="Income and spending">
+            <div class="card">
+                <p class="label">Income</p>
+                <p id="income" class="amount">-</p>
+            </div>
+            <div class="card">
+                <p class="label">Spending</p>
+                <p id="expenses" class="amount">-</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Spending by category</h2>
+            <div id="categories"></div>
+        </section>
+
+        <section class="card">
+            <h2>Budgets</h2>
+            <div id="budgets"></div>
+        </section>
+
+        <section class="card">
+            <h2>Recent transactions</h2>
+            <ul id="transactions" class="tx-list"></ul>
+        </section>
     </main>
 
     <script src="js/api.js"></script>

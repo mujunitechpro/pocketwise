@@ -200,3 +200,144 @@ input:focus {
     border-radius: 16px;
     padding: 20px;
 }
+
+/* ---------- Dashboard ---------- */
+.home h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.month-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.icon-btn {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    font-size: 26px;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.icon-btn:hover {
+    background: var(--bg);
+}
+
+.icon-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.balance-card {
+    background: var(--primary);
+    color: #fff;
+    border-radius: 16px;
+    padding: 24px 20px;
+}
+
+.balance-card p {
+    opacity: 0.9;
+}
+
+.balance-card h2 {
+    font-size: 34px;
+    margin: 4px 0 0;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.stats .label {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.stats .amount {
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+.bar-row {
+    margin-bottom: 14px;
+}
+
+.bar-row:last-child {
+    margin-bottom: 0;
+}
+
+.bar-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 15px;
+}
+
+.bar-track {
+    height: 10px;
+    background: #E3ECEA;
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 6px 0 4px;
+}
+
+.bar-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 99px;
+}
+
+.bar-track.over .bar-fill {
+    background: var(--error-text);
+}
+
+.warn {
+    color: var(--error-text);
+    font-weight: 600;
+}
+
+.tx-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.tx {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.tx:last-child {
+    border-bottom: 0;
+}
+
+.tx-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.tx-amount {
+    white-space: nowrap;
+}
+
+.tx-amount.in {
+    color: var(--ok-text);
+}
