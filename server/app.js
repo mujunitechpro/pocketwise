@@ -5,6 +5,8 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 const pool = require('./config/db');
 
+const authRoutes = require('./routes/auth');
+
 const app = express();
 
 app.use(helmet());
@@ -21,5 +23,7 @@ app.get('/api/health', async (req, res) => {
         res.status(500).json({ status: 'error', database: 'unreachable' });
     }
 });
+
+app.use('/api/auth', authRoutes);
 
 module.exports = app;
