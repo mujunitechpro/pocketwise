@@ -6,8 +6,13 @@
   "scripts": {
     "dev": "nodemon server/server.js",
     "start": "node server/server.js",
+    "db:setup": "node scripts/setup-db.js",
+    "make-admin": "node scripts/make-admin.js",
     "test:setup": "node scripts/setup-test-db.js",
     "test": "node --test --test-concurrency=1 tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "repository": {
     "type": "git",
