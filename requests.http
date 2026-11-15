@@ -40,6 +40,7 @@ Content-Type: application/json
 
 
 ### Login (expect 200 and a token)
+# @name login
 POST http://localhost:3000/api/auth/login
 Content-Type: application/json
 
@@ -64,3 +65,70 @@ GET http://localhost:3000/api/auth/me
 ### Who am I, with token (expect 200)
 GET http://localhost:3000/api/auth/me
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk0NzM2MzMzLCJleHAiOjE3OTUzNDExMzN9.VXXhQ7Ttywx3GTz91AEn0CbF5UVdWvX5OdKNoPKX9Cc
+
+
+### List categories
+GET http://localhost:3000/api/categories
+Authorization: Bearer {{login.response.body.token}}
+
+### Add an expense (Food is usually id 4)
+POST http://localhost:3000/api/transactions
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "category_id": 4,
+  "amount": 12.50,
+  "note": "Lunch",
+  "transaction_date": "2026-11-15"
+}
+
+### Add income (Salary is usually id 1)
+POST http://localhost:3000/api/transactions
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "category_id": 1,
+  "amount": 1500,
+  "note": "November salary",
+  "transaction_date": "2026-11-01"
+}
+
+### List all transactions
+GET http://localhost:3000/api/transactions
+Authorization: Bearer {{login.response.body.token}}
+
+### List November only
+GET http://localhost:3000/api/transactions?month=2026-11
+Authorization: Bearer {{login.response.body.token}}
+
+### Update transaction 1
+PUT http://localhost:3000/api/transactions/1
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "category_id": 4,
+  "amount": 15,
+  "note": "Lunch with a friend",
+  "transaction_date": "2026-11-15"
+}
+
+### Add: bad amount (expect 400)
+POST http://localhost:3000/api/transactions
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "category_id": 4,
+  "amount": -5,
+  "transaction_date": "2026-11-15"
+}
+
+### Transactions: no token (expect 401)
+GET http://localhost:3000/api/transactions
+
+### Delete transaction 2
+DELETE http://localhost:3000/api/transactions/2
+Authorization: Bearer {{login.response.body.token}}
