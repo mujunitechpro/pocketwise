@@ -1,6 +1,7 @@
 const express = require('express');
 const pool = require('../config/db');
 const requireAuth = require('../middleware/auth');
+const { getRate } = require('../services/currency');
 
 const router = express.Router();
 router.use(requireAuth);
@@ -14,6 +15,11 @@ router.get('/', async (req, res) => {
     try {
         const start = monthStart(req.query.month);
         if (!start) return res.status(400).json({ error: 'Month must look like 2026-11' });
+
+        const target = req.query.currency ? String(req.query.currency).toUpperCase() : null;
+        if (target && !/^[A-Z]{3}$/.test(target)) {
+            return res.status(400).json({ error: 'currency must be a 3-letter code like USD' });
+        }
 
         // 1. Total income and total spending
         const [totalRows] = await pool.query(
@@ -33,7 +39,7 @@ router.get('/', async (req, res) => {
             if (row.type === 'expense') expenses = Number(row.total);
         }
 
-        // 2. Spending per category (for the pie chart later)
+        // 2. Spending per category
         const [categoryRows] = await pool.query(
             `SELECT c.id, c.name, SUM(t.amount) AS total
        FROM transactions t
@@ -64,30 +70,46 @@ router.get('/', async (req, res) => {
             [req.userId, start]
         );
 
+        // 4. Convert if another currency was asked for
+        const [userRows] = await pool.query('SELECT currency FROM users WHERE id = ?', [req.userId]);
+        const baseCurrency = userRows[0].currency;
+        let currency = baseCurrency;
+        let rate = 1;
+        if (target && target !== baseCurrency) {
+            rate = await getRate(baseCurrency, target);
+            currency = target;
+        }
+        const money = (n) => Number((n * rate).toFixed(2));
+
         res.json({
             month: start.slice(0, 7),
-            income,
-            expenses,
-            balance: Number((income - expenses).toFixed(2)),
+            currency,
+            converted_from: currency === baseCurrency ? null : baseCurrency,
+            rate,
+            income: money(income),
+            expenses: money(expenses),
+            balance: money(income - expenses),
             spending_by_category: categoryRows.map((r) => ({
                 category_id: r.id,
                 category: r.name,
-                total: Number(r.total),
+                total: money(Number(r.total)),
             })),
             budgets: budgetRows.map((r) => {
                 const limit = Number(r.amount_limit);
                 const spent = Number(r.spent);
                 return {
                     category: r.category,
-                    limit,
-                    spent,
-                    remaining: Number((limit - spent).toFixed(2)),
+                    limit: money(limit),
+                    spent: money(spent),
+                    remaining: money(limit - spent),
                     used_percent: limit > 0 ? Math.round((spent / limit) * 100) : 0,
                     over_budget: spent > limit,
                 };
             }),
         });
     } catch (err) {
+        if (err.code === 'UNSUPPORTED_CURRENCY') return res.status(400).json({ error: err.message });
+        if (err.code === 'RATES_UNAVAILABLE') return res.status(502).json({ error: err.message });
         console.error('Summary error:', err.message);
         res.status(500).json({ error: 'Something went wrong' });
     }

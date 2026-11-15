@@ -185,3 +185,40 @@ GET http://localhost:3000/api/summary
 ### Delete budget 1
 DELETE http://localhost:3000/api/budgets/1
 Authorization: Bearer {{login.response.body.token}}
+
+
+### Convert 100 USD to UGX
+GET http://localhost:3000/api/currency/convert?amount=100&from=USD&to=UGX
+Authorization: Bearer {{login.response.body.token}}
+
+### Convert 100 USD to KES
+GET http://localhost:3000/api/currency/convert?amount=100&from=USD&to=KES
+Authorization: Bearer {{login.response.body.token}}
+
+### Unknown currency (expect 400)
+GET http://localhost:3000/api/currency/convert?amount=100&from=USD&to=XYZ
+Authorization: Bearer {{login.response.body.token}}
+
+### Bad amount (expect 400)
+GET http://localhost:3000/api/currency/convert?amount=abc&from=USD&to=EUR
+Authorization: Bearer {{login.response.body.token}}
+
+### Save my preferred currency
+PUT http://localhost:3000/api/currency/preference
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+  "currency": "UGX"
+}
+
+### Who am I (currency should now be UGX)
+GET http://localhost:3000/api/auth/me
+Authorization: Bearer {{login.response.body.token}}
+
+### Summary converted to EUR
+GET http://localhost:3000/api/summary?month=2026-11&currency=EUR
+Authorization: Bearer {{login.response.body.token}}
+
+### Convert with no token (expect 401)
+GET http://localhost:3000/api/currency/convert?amount=100&from=USD&to=EUR
