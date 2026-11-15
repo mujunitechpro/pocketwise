@@ -118,7 +118,10 @@ function renderTransactions(list, currency) {
     box.replaceChildren(
         ...list.slice(0, 10).map((t) => {
             const isIncome = t.type === 'income';
-            const row = el('li', 'tx');
+            const item = el('li');
+
+            const link = el('a', 'tx');
+            link.href = `edit.html?id=${encodeURIComponent(t.id)}`;
 
             const left = el('div', 'tx-info');
             left.append(
@@ -129,8 +132,9 @@ function renderTransactions(list, currency) {
             const sign = isIncome ? '+' : '-';
             const amount = el('strong', isIncome ? 'tx-amount in' : 'tx-amount', `${sign}${money(Number(t.amount), currency)}`);
 
-            row.append(left, amount);
-            return row;
+            link.append(left, amount);
+            item.append(link);
+            return item;
         })
     );
 }

@@ -88,6 +88,27 @@ router.get('/', async (req, res) => {
     }
 });
 
+// GET ONE
+router.get('/:id', async (req, res) => {
+    try {
+        if (!/^\d+$/.test(req.params.id)) {
+            return res.status(400).json({ error: 'Invalid transaction id' });
+        }
+
+        const [rows] = await pool.query(
+            `${SELECT_TRANSACTION} WHERE t.id = ? AND t.user_id = ?`,
+            [req.params.id, req.userId]
+        );
+        if (rows.length === 0) {
+            return res.status(404).json({ error: 'Transaction not found' });
+        }
+        res.json({ transaction: rows[0] });
+    } catch (err) {
+        console.error('Get transaction error:', err.message);
+        res.status(500).json({ error: 'Something went wrong' });
+    }
+});
+
 // UPDATE
 router.put('/:id', async (req, res) => {
     try {
