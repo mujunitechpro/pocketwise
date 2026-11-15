@@ -1,0 +1,39 @@
+### Register a user
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+
+### Same email again (expect 409)
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+### Short password (expect 400)
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "other@example.com",
+  "password": "abc"
+}
+
+### Missing name (expect 400)
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "other@example.com",
+  "password": "password123"
+}
